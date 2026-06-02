@@ -1,0 +1,57 @@
+# ============================================================
+# train_config.yaml
+# CCPD License Plate Detection — Training Configuration
+# ============================================================
+
+# --- Model ---
+model: yolov8s.pt             # Pretrained backbone: n / s / m / l / x
+                              # 's' (small) = good speed/accuracy balance
+
+# --- Training ---
+epochs: 50
+batch: 128
+imgsz: 640
+workers: 8                    # DataLoader worker threads
+device: 1                     # GPU index (use 'cpu' if no GPU available)
+seed: 42
+
+# --- Optimizer ---
+optimizer: AdamW
+lr0: 0.001                    # Initial learning rate
+lrf: 0.01                     # Final lr = lr0 * lrf
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3
+warmup_momentum: 0.8
+
+# --- Augmentation ---
+mosaic: 1.0                   # Mosaic (YOLO's strongest augmentation)
+mixup: 0.1
+degrees: 10.0                 # Random rotation ±degrees
+translate: 0.1
+scale: 0.5
+flipud: 0.0                   # No vertical flip (plates are always upright)
+fliplr: 0.5                   # Horizontal flip
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+
+# --- Saving & Validation ---
+save_period: 10               # Save checkpoint every N epochs
+val: true
+patience: 20                  # Early stopping: stop if no improvement for N epochs
+
+# --- Output ---
+project: runs/train
+name: ccpd_yolov8s_baseline
+
+# --- Weights & Biases ---
+wandb:
+  enabled: true
+  project: license-plate-localizer
+  entity: null                # Set to your W&B username or team name
+  tags:
+    - yolov8
+    - ccpd
+    - license-plate
+    - object-detection

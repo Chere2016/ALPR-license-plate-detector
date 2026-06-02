@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter
+.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+
+# Project Specific Data & Heavy Files
+data/
+runs/
+logs/
+results/
+models/
+wandb/
+*.pt
+*.onnx
+*.engine
+*.log
+*.cache

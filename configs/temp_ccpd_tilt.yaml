@@ -1,0 +1,6 @@
+names:
+  0: license_plate
+nc: 1
+path: /home/falcon/student1/mscs/Object detection/license_plate_localizer/data/processed
+train: /home/falcon/student1/mscs/Object detection/license_plate_localizer/data/processed/test_ccpd_tilt.txt
+val: /home/falcon/student1/mscs/Object detection/license_plate_localizer/data/processed/test_ccpd_tilt.txt

@@ -1,0 +1,42 @@
+name: ccpd_yolov8l_v3           # Experiment name (creates runs/detect/train/ccpd_yolov8l_v3)
+model: yolov8l.pt             # Pretrained backbone: Large (Upgraded from Medium)
+
+# --- Training ---
+epochs: 100                   # 100 epochs
+batch: 128                     # Lowered from 128 to 64 to fit the larger Large model in VRAM
+imgsz: 640
+workers: 8                    # DataLoader worker threads
+device: 1                     # GPU index 1
+seed: 42
+
+# --- Optimizer ---
+optimizer: AdamW
+lr0: 0.001                    # Initial learning rate
+lrf: 0.01                     # Final lr = lr0 * lrf
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3
+warmup_momentum: 0.8
+
+# --- Augmentation (Tuned for Dark/Blur) ---
+mosaic: 1.0                   # Mosaic (YOLO's strongest augmentation)
+mixup: 0.2                    # Increased from 0.1 to simulate heavier occlusion/blur
+copy_paste: 0.1               # Added copy-paste augmentation
+degrees: 15.0                 # Random rotation ±degrees (increased from 10 to help with ccpd_rotate)
+translate: 0.1
+scale: 0.5
+flipud: 0.0                   # No vertical flip (plates are always upright)
+fliplr: 0.5                   # Horizontal flip
+hsv_h: 0.02                   # Increased hue augment
+hsv_s: 0.8                    # Increased saturation augment
+hsv_v: 0.6                    # Increased value augment (to simulate ccpd_db extreme dark/bright better)
+
+# --- Saving & Validation ---
+save_period: 10               # Save checkpoint every N epochs
+val: true
+
+# --- Weights & Biases (MLOps) ---
+wandb:
+  enabled: true
+  project: license-plate-localizer
+  entity: ""                  # Leave empty to use default logged-in user

@@ -1,0 +1,37 @@
+# ============================================================
+# data_config.yaml
+# CCPD License Plate Detection — Data Configuration
+# ============================================================
+
+# Paths (relative to license_plate_localizer/ root)
+path: data/processed          # Root dataset directory
+train: images/train           # Relative to 'path'
+val: images/val               # Relative to 'path'
+test: images/test             # Relative to 'path'
+
+# Class definitions
+nc: 1                         # Number of classes
+names:
+  0: license_plate
+
+# CCPD source subsets to include during dataset build
+# Comment out any subset you don't have downloaded
+ccpd_subsets:
+  - ccpd_base           # Normal conditions (159,612 images)
+  - ccpd_challenge      # Hardest mixed cases (50,003 images)
+  - ccpd_blur           # Motion blur (20,611 images)
+  - ccpd_fn             # Far/Near distance (20,967 images)
+  - ccpd_rotate         # Horizontal tilt ±25° (10,053 images)
+  - ccpd_weather        # Rain, fog, snow (9,999 images)
+  - ccpd_db             # Low brightness / night (10,132 images)
+  - ccpd_np             # New energy plates (3,036 images)
+
+# Raw data directory (points to the extracted CCPD2019 folder)
+raw_data_dir: data/raw/CCPD2019
+
+# Train / val split
+train_split: 0.85
+val_split: 0.15
+
+# Image size fed into the model
+img_size: 640
